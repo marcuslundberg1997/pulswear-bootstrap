@@ -1,0 +1,67 @@
+/* Hero-sektion:
+   Sätter en bakgrundsbild med en mörk overlay (gradient)
+   för att texten ska bli lättare att läsa */
+.hero-section {
+  min-height: 500px;
+  background-image:
+    linear-gradient(hsla(0, 0%, 0%, 0.4), hsla(0, 0%, 0%, 0.4)),
+    url("images/converse.jpg");
+  background-size: cover;
+  background-position: center bottom;
+}
+
+/* Header för undersidor (herr, dam, barn, rea):
+   Enkel gradient istället för bild */
+.page-header {
+  min-height: 220px;
+  background: linear-gradient(135deg, hsl(210, 11%, 15%), hsl(210, 9%, 31%));
+}
+
+/* Produktbilder:
+   Samma höjd på alla bilder för en jämn layout */
+.product-image {
+  height: 260px;
+  object-fit: contain;
+  padding: 1rem;
+  background-color: hsl(0, 0%, 100%);
+}
+
+/* Nyhetsbrevssektion:
+   Egen bakgrundsfärg för att sticka ut */
+.newsletter-section {
+  background-color: hsl(45, 100%, 51%);
+}
+
+/* Hover-effekt på länkar:
+   Gör att de får underline när man hovrar */
+footer a:hover,
+.navbar a:hover,
+.top-links a:hover {
+  text-decoration: underline !important;
+}
+
+/* Logotyp/text:
+   Ökar bokstavsavstånd för tydligare design */
+.brand-logo {
+  letter-spacing: 0.15rem;
+}
+
+/* Analys-sidan:
+   Begränsar bredden för bättre läsbarhet */
+.analysis-content {
+  max-width: 900px;
+}
+
+/* Gamla priser (rea):
+   Struket pris + grå färg */
+.old-price {
+  text-decoration: line-through;
+  color: hsl(210, 9%, 46%);
+  margin-right: 0.5rem;
+}
+
+/* Produktnamn:
+   Säkerställer att alla kort får samma höjd */
+.card-title {
+  min-height: 48px;
+}

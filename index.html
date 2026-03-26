@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pulswear - sneakers och streetwear" />
+    <meta name="author" content="Marcus Lundberg" />
+
+    <!-- Bootstrap CSS hämtas lokalt från node_modules -->
+    <link
+      rel="stylesheet"
+      href="node_modules/bootstrap/dist/css/bootstrap.min.css"
+    />
+
+    <!-- Egen CSS för mindre justeringar, t.ex. hero-bild och produktbilder -->
+    <link rel="stylesheet" href="style.css" />
+
+    <title>Pulswear | Startsida</title>
+  </head>
+
+  <body class="bg-secondary-subtle">
+    <!-- Bootstrap-klasser för bakgrund, border, padding och liten text -->
+    <div class="bg-light border-bottom py-2 small">
+      <div class="container">
+        <!-- d-flex och justify-content-end används för att lägga länkarna till höger -->
+        <div class="d-flex justify-content-end gap-3 top-links">
+          <a href="#" class="text-dark text-decoration-none">Hitta en butik</a>
+          <a href="#" class="text-dark text-decoration-none">Hjälp</a>
+          <a href="#" class="text-dark text-decoration-none">Logga in</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap navbar används som huvudnavigation -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container">
+        <!-- navbar-brand används för loggan/varumärket -->
+        <a
+          class="navbar-brand fw-bold text-uppercase brand-logo"
+          href="index.html"
+          >Pulswear</a
+        >
+
+        <!-- navbar-toggler används för hamburgermenyn på mindre skärmar -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-label="Öppna meny"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- collapse navbar-collapse gör menyn responsiv -->
+        <div class="collapse navbar-collapse" id="mainNav">
+          <!-- navbar-nav används för Bootstrap-menyn -->
+          <ul class="navbar-nav me-auto ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Startsida</a>
+            </li>
+
+            <!-- Dropdown-komponenten från Bootstrap används för undermeny -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                Produkter
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="herr.html">Herr</a></li>
+                <li><a class="dropdown-item" href="dam.html">Dam</a></li>
+                <li><a class="dropdown-item" href="barn.html">Barn</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="rea.html">Rea</a>
+            </li>
+          </ul>
+
+          <!-- Bootstrap flex används för att hålla sökfält och varukorg på samma rad -->
+          <div class="d-flex align-items-center gap-3">
+            <!-- Bootstrap form-control används för att ge sökfältet standardiserad styling -->
+            <form class="d-flex mb-3 mb-lg-0" role="search">
+              <input
+                class="form-control form-control-sm"
+                type="search"
+                placeholder="Sök produkt"
+                aria-label="Sök produkt"
+              />
+            </form>
+
+            <!-- Bootstrap knapp -->
+            <a href="#" class="btn btn-outline-dark btn-sm">Varukorg</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero-sektion: Bootstrap används för textfärg, flex och vertikal centrering.
+         Själva bakgrundsbilden styrs i egen CSS. -->
+    <header class="hero-section text-white d-flex align-items-center">
+      <div class="container text-center">
+        <h1 class="display-4 fw-bold">Sneakers. Everyday.</h1>
+        <p class="lead mb-4">
+          Streetwear och sneakers för varje stil och varje dag.
+        </p>
+        <a href="herr.html" class="btn btn-warning btn-lg fw-semibold text-dark"
+          >Shoppa nu</a
+        >
+      </div>
+    </header>
+
+    <main class="py-5">
+      <section class="container">
+        <!-- Flex-klasser används för att placera rubrik och knapp snyggt bredvid varandra -->
+        <div
+          class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2"
+        >
+          <div>
+            <h2 class="mb-1">Populära produkter</h2>
+            <p class="text-muted mb-0">
+              Ett urval från vår senaste kollektion.
+            </p>
+          </div>
+          <a href="herr.html" class="btn btn-outline-dark">Se alla produkter</a>
+        </div>
+
+        <!-- Bootstrap grid-system:
+             row = rad
+             g-4 = mellanrum mellan kolumner
+             col-12 / col-sm-6 / col-lg-4 / col-xl-3 = responsiva brytpunkter -->
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <!-- Card-komponenten används för produktkort -->
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/retronikevit2.jpg"
+                class="card-img-top product-image"
+                alt="Nike Air Pulse"
+                loading="lazy"
+              />
+              <!-- d-flex flex-column och mt-auto gör att knappen hålls längst ner -->
+              <div class="card-body d-flex flex-column">
+                <p class="text-muted small mb-2">7 kvar i lager</p>
+                <h3 class="h5 card-title">Nike Air Pulse</h3>
+                <p class="fw-bold fs-5">1499 kr</p>
+                <a href="herr.html" class="btn btn-dark mt-auto">Läs mer</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bootstrap grid-kolumn:
+           col-12 = 1 kolumn på mobil
+           col-sm-6 = 2 kolumner på små skärmar
+           col-lg-4 = 3 kolumner på större skärmar
+           col-xl-3 = 4 kolumner på extra stora skärmar -->
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/grönnikevit2.jpg"
+                class="card-img-top product-image"
+                alt="Nike Zoom Flux"
+                loading="lazy"
+              />
+              <div class="card-body d-flex flex-column">
+                <p class="text-muted small mb-2">14 kvar i lager</p>
+                <h3 class="h5 card-title">Nike Zoom Flux</h3>
+                <p class="fw-bold fs-5">1799 kr</p>
+                <a href="herr.html" class="btn btn-dark mt-auto">Läs mer</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/basketskorvit2.jpg"
+                class="card-img-top product-image"
+                alt="Nike Motion"
+                loading="lazy"
+              />
+              <div class="card-body d-flex flex-column">
+                <p class="text-muted small mb-2">4 kvar i lager</p>
+                <h3 class="h5 card-title">Nike Motion</h3>
+                <p class="fw-bold fs-5">899 kr</p>
+                <a href="herr.html" class="btn btn-dark mt-auto">Läs mer</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/orangewhitevit2.jpg"
+                class="card-img-top product-image"
+                alt="Nike AeroStep"
+                loading="lazy"
+              />
+              <div class="card-body d-flex flex-column">
+                <p class="text-muted small mb-2">11 kvar i lager</p>
+                <h3 class="h5 card-title">Nike AeroStep</h3>
+                <p class="fw-bold fs-5">1099 kr</p>
+                <a href="herr.html" class="btn btn-dark mt-auto">Läs mer</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/svartbasketvit2.jpg"
+                class="card-img-top product-image"
+                alt="Nike HyperCore"
+                loading="lazy"
+              />
+              <div class="card-body d-flex flex-column">
+                <p class="text-muted small mb-2">3 kvar i lager</p>
+                <h3 class="h5 card-title">Nike HyperCore</h3>
+                <p class="fw-bold fs-5">799 kr</p>
+                <a href="herr.html" class="btn btn-dark mt-auto">Läs mer</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/rödskovit2.jpg"
+                class="card-img-top product-image"
+                alt="Nike FlowRunner"
+                loading="lazy"
+              />
+              <div class="card-body d-flex flex-column">
+                <p class="text-muted small mb-2">10 kvar i lager</p>
+                <h3 class="h5 card-title">Nike FlowRunner</h3>
+                <p class="fw-bold fs-5">1899 kr</p>
+                <a href="herr.html" class="btn btn-dark mt-auto">Läs mer</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/löparskorvit2.jpg"
+                class="card-img-top product-image"
+                alt="Nike Edge Vibe"
+                loading="lazy"
+              />
+              <div class="card-body d-flex flex-column">
+                <p class="text-muted small mb-2">6 kvar i lager</p>
+                <h3 class="h5 card-title">Nike Edge Vibe</h3>
+                <p class="fw-bold fs-5">999 kr</p>
+                <a href="herr.html" class="btn btn-dark mt-auto">Läs mer</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <article class="card h-100 shadow-sm">
+              <img
+                src="images/niketrailvit2.jpg"
+                class="card-img-top product-image"
+                alt="Nike SpringWave"
+                loading="lazy"
+              />
+              <div class="card-body d-flex flex-column">
+                <p class="text-muted small mb-2">8 kvar i lager</p>
+                <h3 class="h5 card-title">Nike SpringWave</h3>
+                <p class="fw-bold fs-5">1299 kr</p>
+                <a href="herr.html" class="btn btn-dark mt-auto">Läs mer</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nyhetsbrevssektion: Bootstrap används för spacing, grid och formulär -->
+      <section class="newsletter-section py-5 mt-5">
+        <div class="container text-center">
+          <h2 class="mb-3">Våra erbjudanden</h2>
+          <p class="mb-4">
+            Var den första att få reda på nya produkter, pop-up butiker och
+            kommande event.
+          </p>
+
+          <!-- Bootstrap row och col används även här för responsivt formulär -->
+          <form class="row justify-content-center g-2">
+            <div class="col-12 col-md-6 col-lg-4">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="E-postadress"
+                aria-label="E-postadress"
+              />
+            </div>
+            <div class="col-auto">
+              <button type="submit" class="btn btn-dark">Anmäl mig</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer byggd med Bootstrap grid-system -->
+    <footer class="bg-white border-top py-5">
+      <div class="container">
+        <div class="row g-4">
+          <section class="col-12 col-md-6 col-lg-3">
+            <h2 class="h5">Om oss</h2>
+            <p class="mb-0">
+              Pulswear handlar om att våga sticka ut och känna sig bekväm i sin
+              egen stil. Vi mixar streetwear och vardagsmode med fokus på
+              kvalitet och känsla.
+            </p>
+          </section>
+
+          <nav class="col-12 col-md-6 col-lg-3">
+            <h2 class="h5">Navigation</h2>
+            <ul class="list-unstyled mb-0">
+              <li>
+                <a href="index.html" class="text-dark text-decoration-none"
+                  >Startsida</a
+                >
+              </li>
+              <li>
+                <a href="herr.html" class="text-dark text-decoration-none"
+                  >Herr</a
+                >
+              </li>
+              <li>
+                <a href="dam.html" class="text-dark text-decoration-none"
+                  >Dam</a
+                >
+              </li>
+              <li>
+                <a href="barn.html" class="text-dark text-decoration-none"
+                  >Barn</a
+                >
+              </li>
+              <li>
+                <a href="rea.html" class="text-dark text-decoration-none"
+                  >Rea</a
+                >
+              </li>
+            </ul>
+          </nav>
+
+          <section class="col-12 col-md-6 col-lg-3">
+            <h2 class="h5">Allmän info</h2>
+            <p class="mb-0">
+              Vi erbjuder snabba leveranser, säkra betalningar och 30 dagars
+              öppet köp. Handla enkelt, tryggt och utan krångel.
+            </p>
+          </section>
+
+          <section class="col-12 col-md-6 col-lg-3">
+            <h2 class="h5">Kontakt</h2>
+            <p class="mb-1">Marcus Lundberg</p>
+            <p class="mb-1">Sneakersgatan 45, Göteborg</p>
+            <p class="mb-3">+46 123 456 789</p>
+
+            <h2 class="h5 mt-4">Sociala medier</h2>
+            <ul class="list-unstyled mb-0">
+              <li>
+                <a href="#" class="text-dark text-decoration-none">Instagram</a>
+              </li>
+              <li>
+                <a href="#" class="text-dark text-decoration-none">Facebook</a>
+              </li>
+              <li>
+                <a href="#" class="text-dark text-decoration-none">TikTok</a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript behövs för t.ex. dropdown och hamburgermeny -->
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
